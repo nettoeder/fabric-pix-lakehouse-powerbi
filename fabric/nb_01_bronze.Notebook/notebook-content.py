@@ -14,16 +14,32 @@
 # META       "known_lakehouses": [
 # META         {
 # META           "id": "d69803e1-e2c3-468a-be08-0b7be18a7a62"
+# META         },
+# META         {
+# META           "id": "a278f422-98a6-4308-9bc6-9a1d2915116f"
+# META         },
+# META         {
+# META           "id": "2b2d2644-c136-4c20-9999-8ab22fa32cb4"
 # META         }
 # META       ]
 # META     }
 # META   }
 # META }
 
+# PARAMETERS CELL ********************
+
+data_base = "202501"
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
-# Welcome to your new notebook
-# Type here in the cell editor to add code!
+
 """Extract Pix by municipality from BCB open data API and save the raw JSON."""
 import json
 import sys
@@ -49,7 +65,6 @@ def extract(data_base: str, out_dir: Path) -> Path:
     return out
 
 
-data_base = "202501"
 extract(data_base, Path("/lakehouse/default/Files/raw"))
 
 # METADATA ********************
@@ -65,13 +80,13 @@ from pyspark.sql import functions as F
 
 df_raw = (spark.read
           .option("multiLine", True)
-          .json("Files/raw/pix_municipio_202501.json"))
+          .json(f"Files/raw/pix_municipio_{data_base}.json"))
 
 df = (df_raw
       .select(F.explode("value").alias("r"))
       .select("r.*")
       .withColumn("_ingested_at", F.current_timestamp())
-      .withColumn("_source_file", F.lit("pix_municipio_202501.json")))
+      .withColumn("_source_file", F.lit(f"pix_municipio_{data_base}.json")))
 
 df.write.format("delta").mode("overwrite").saveAsTable("pix_municipio")
 
