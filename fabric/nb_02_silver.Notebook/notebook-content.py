@@ -26,13 +26,37 @@
 # META   }
 # META }
 
+# PARAMETERS CELL ********************
+
+watermark = "2026-12-13 03:32:27.901320"   # maior _ingested_at já processado (o pipeline passa)
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
+import json
 from pyspark.sql import functions as F
 
-bronze = spark.table("lh_bronze.dbo.pix_municipio")
+ORIGEM = "lh_bronze.dbo.pix_municipio"
+DESTINO = "lh_silver.dbo.pix_municipio"
 
-silver = (bronze
+bronze = spark.table(ORIGEM)
+novos = bronze if not watermark else bronze.filter(F.col("_ingested_at") > F.to_timestamp(F.lit(watermark)))
+
+meses = sorted(r[0] for r in novos.select("AnoMes").distinct().collect())
+
+if not meses:
+    notebookutils.notebook.exit(json.dumps({"status": "SEM_DADOS", "meses": [], "novo_watermark": watermark}))
+
+# reprocessa o mês inteiro de cada mês afetado
+lote = bronze.filter(F.col("AnoMes").isin(meses))
+
+silver = (lote
     .select(
         F.to_date(F.col("AnoMes").cast("string"), "yyyyMM").alias("mes_ref"),
         F.col("Estado").alias("estado"),
@@ -57,12 +81,22 @@ silver = (bronze
         F.col("_ingested_at"),
     )
     .filter(F.col("mes_ref").isNotNull())
-    .dropDuplicates(["mes_ref", "municipio_ibge"])
 )
 
-silver.write.format("delta").mode("overwrite").saveAsTable("lh_silver.dbo.pix_municipio")
+# qualidade: a chave mes x município tem que ser única
+dup = silver.groupBy("mes_ref", "municipio_ibge").count().filter("count > 1").count()
+if dup > 0:
+    raise ValueError(f"{dup} chaves duplicadas (mes_ref, municipio_ibge) no lote")
 
-print(spark.table("lh_silver.dbo.pix_municipio").count())
+lista = ", ".join(f"DATE'{str(m)[:4]}-{str(m)[4:]}-01'" for m in meses)
+(silver.write.format("delta").mode("overwrite")
+   .option("replaceWhere", f"mes_ref IN ({lista})")
+   .saveAsTable(DESTINO))
+
+novo_wm = lote.agg(F.date_format(F.max("_ingested_at"), "yyyy-MM-dd HH:mm:ss.SSSSSS")).first()[0]
+
+notebookutils.notebook.exit(json.dumps({
+    "status": "OK", "meses": [str(m) for m in meses], "novo_watermark": novo_wm}))
 
 # METADATA ********************
 

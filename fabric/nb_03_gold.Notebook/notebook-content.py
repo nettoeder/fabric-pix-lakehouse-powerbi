@@ -43,34 +43,59 @@
 # META   }
 # META }
 
+# PARAMETERS CELL ********************
+
+watermark = ""
+
+# METADATA ********************
+
+# META {
+# META   "language": "python",
+# META   "language_group": "synapse_pyspark"
+# META }
+
 # CELL ********************
 
-# Welcome to your new notebook
-# Type here in the cell editor to add code!
+import json
 from pyspark.sql import functions as F
+from pyspark.sql.window import Window
 
-silver = spark.table("lh_silver.dbo.pix_municipio")
+ORIGEM, DIM, FATO = "lh_silver.dbo.pix_municipio", "lh_gold.dbo.dim_municipio", "lh_gold.dbo.fato_pix_mensal"
 
-# dimensão: um município por linha + membro desconhecido
-dim = (silver
-       .filter(F.col("municipio_ibge") != -1)
-       .select("municipio_ibge", "municipio", "estado",
-               "estado_ibge", "regiao", "sigla_regiao")
-       .dropDuplicates(["municipio_ibge"]))
+silver = spark.table(ORIGEM)
+novos = silver if not watermark else silver.filter(F.col("_ingested_at") > F.to_timestamp(F.lit(watermark)))
+meses = sorted(r[0] for r in novos.select("mes_ref").distinct().collect())
+if not meses:
+    notebookutils.notebook.exit(json.dumps({"status": "SEM_DADOS", "meses": [], "novo_watermark": watermark}))
 
+lote = silver.filter(F.col("mes_ref").isin(meses))
+
+# dimensão: MERGE (SCD 1), atributos mais recentes de cada município
+w = Window.partitionBy("municipio_ibge").orderBy(F.col("mes_ref").desc())
+dim_src = (lote.filter(F.col("municipio_ibge") != -1)
+    .withColumn("rn", F.row_number().over(w)).filter("rn = 1")
+    .select("municipio_ibge", "municipio", "estado", "estado_ibge", "regiao", "sigla_regiao"))
 desconhecido = spark.createDataFrame(
-    [(-1, "Não informado", "Não informado", -1, "Não informado", "N/I")],
-    dim.schema)
+    [(-1, "Não informado", "Não informado", -1, "Não informado", "N/I")], dim_src.schema)
+dim_src.unionByName(desconhecido).createOrReplaceTempView("dim_src")
 
-dim = dim.unionByName(desconhecido)
-dim.write.format("delta").mode("overwrite").saveAsTable("lh_gold.dbo.dim_municipio")
+spark.sql(f"""
+MERGE INTO {DIM} t USING dim_src s
+ON t.municipio_ibge = s.municipio_ibge
+WHEN MATCHED AND NOT (t.municipio <=> s.municipio AND t.estado <=> s.estado
+                      AND t.regiao <=> s.regiao AND t.sigla_regiao <=> s.sigla_regiao)
+  THEN UPDATE SET *
+WHEN NOT MATCHED THEN INSERT *
+""")
 
-# fato: grão mês x município, só chaves e métricas
-fato = silver.drop("municipio", "estado", "estado_ibge",
-                   "regiao", "sigla_regiao", "_ingested_at")
-fato.write.format("delta").mode("overwrite").saveAsTable("lh_gold.dbo.fato_pix_mensal")
+# fato: substitui só os meses afetados
+fato = lote.drop("municipio", "estado", "estado_ibge", "regiao", "sigla_regiao", "_ingested_at")
+lista = ", ".join(f"DATE'{m}'" for m in meses)
+(fato.write.format("delta").mode("overwrite")
+   .option("replaceWhere", f"mes_ref IN ({lista})").saveAsTable(FATO))
 
-print(dim.count(), fato.count())
+novo_wm = lote.agg(F.date_format(F.max("_ingested_at"), "yyyy-MM-dd HH:mm:ss.SSSSSS")).first()[0]
+notebookutils.notebook.exit(json.dumps({"status": "OK", "meses": [str(m) for m in meses], "novo_watermark": novo_wm}))
 
 # METADATA ********************
 

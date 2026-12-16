@@ -7,9 +7,16 @@
           "notebookId": "be63ad28-8df0-a814-4f40-34f6e3fbe83e",
           "workspaceId": "00000000-0000-0000-0000-000000000000",
           "parameters": {
-            "data_base": {
+            "watermark": {
               "value": {
-                "value": "@pipeline().parameters.database",
+                "value": "@coalesce(activity('lkp_watermark').output.firstRow.wm_bronze, '')",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "reprocessar_desde": {
+              "value": {
+                "value": "@pipeline().parameters.reprocessar_desde",
                 "type": "Expression"
               },
               "type": "string"
@@ -24,13 +31,29 @@
           "secureOutput": false
         },
         "name": "nb_bronze",
-        "dependsOn": []
+        "dependsOn": [
+          {
+            "activity": "lkp_watermark",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
       },
       {
         "type": "TridentNotebook",
         "typeProperties": {
           "notebookId": "a465fc48-64b4-8b5f-442e-f02c77ffd9bc",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "watermark": {
+              "value": {
+                "value": "@coalesce(activity('lkp_watermark').output.firstRow.wm_silver, '')",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
         },
         "policy": {
           "timeout": "0.12:00:00",
@@ -42,7 +65,7 @@
         "name": "nb_silver",
         "dependsOn": [
           {
-            "activity": "nb_bronze",
+            "activity": "sp_wm_bronze",
             "dependencyConditions": [
               "Succeeded"
             ]
@@ -53,7 +76,16 @@
         "type": "TridentNotebook",
         "typeProperties": {
           "notebookId": "23c90e09-fe9b-a231-479f-f4e72a180565",
-          "workspaceId": "00000000-0000-0000-0000-000000000000"
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "watermark": {
+              "value": {
+                "value": "@coalesce(activity('lkp_watermark').output.firstRow.wm_gold, '')",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
         },
         "policy": {
           "timeout": "0.12:00:00",
@@ -65,7 +97,7 @@
         "name": "nb_gold",
         "dependsOn": [
           {
-            "activity": "nb_silver",
+            "activity": "sp_wm_silver",
             "dependencyConditions": [
               "Succeeded"
             ]
@@ -75,7 +107,7 @@
       {
         "type": "Fail",
         "typeProperties": {
-          "message": "Verificar Erro",
+          "message": "Erro Pipeline Pix",
           "errorCode": "500"
         },
         "name": "Falha",
@@ -87,12 +119,192 @@
             ]
           }
         ]
+      },
+      {
+        "type": "Lookup",
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "sqlReaderQuery": "SELECT\n  MAX(CASE WHEN camada = 'bronze' THEN ultimo_valor END) AS wm_bronze,\n  MAX(CASE WHEN camada = 'silver' THEN ultimo_valor END) AS wm_silver,\n  MAX(CASE WHEN camada = 'gold'   THEN ultimo_valor END) AS wm_gold\nFROM ctrl.watermark",
+            "partitionOption": "None",
+            "queryTimeout": "02:00:00"
+          },
+          "datasetSettings": {
+            "type": "DataWarehouseTable",
+            "schema": [],
+            "linkedService": {
+              "name": "wh_ctrl",
+              "properties": {
+                "type": "DataWarehouse",
+                "typeProperties": {
+                  "artifactId": "84a307fb-71e6-aabe-4995-d8a1fa354454",
+                  "endpoint": "iwmm2doxdrcu5cqa4qwcr7k4uy-lhloxyr6rbne7hkhokf57rriuu.datawarehouse.fabric.microsoft.com",
+                  "workspaceId": "00000000-0000-0000-0000-000000000000"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "lkp_watermark",
+        "dependsOn": []
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[ctrl].[usp_atualiza_watermark]",
+          "storedProcedureParameters": {
+            "camada": {
+              "value": "bronze",
+              "type": "String"
+            },
+            "tabela": {
+              "value": "pix_municipio",
+              "type": "String"
+            },
+            "valor": {
+              "value": "@json(activity('nb_bronze').output.result.exitValue).novo_watermark",
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_ctrl",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "84a307fb-71e6-aabe-4995-d8a1fa354454",
+              "endpoint": "iwmm2doxdrcu5cqa4qwcr7k4uy-lhloxyr6rbne7hkhokf57rriuu.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_wm_bronze",
+        "dependsOn": [
+          {
+            "activity": "nb_bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[ctrl].[usp_atualiza_watermark]",
+          "storedProcedureParameters": {
+            "camada": {
+              "value": "silver",
+              "type": "String"
+            },
+            "tabela": {
+              "value": "pix_municipio",
+              "type": "String"
+            },
+            "valor": {
+              "value": "@json(activity('nb_silver').output.result.exitValue).novo_watermark",
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_ctrl",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "84a307fb-71e6-aabe-4995-d8a1fa354454",
+              "endpoint": "iwmm2doxdrcu5cqa4qwcr7k4uy-lhloxyr6rbne7hkhokf57rriuu.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_wm_silver",
+        "dependsOn": [
+          {
+            "activity": "nb_silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[ctrl].[usp_atualiza_watermark]",
+          "storedProcedureParameters": {
+            "camada": {
+              "value": "gold",
+              "type": "String"
+            },
+            "tabela": {
+              "value": "fato_pix_mensal",
+              "type": "String"
+            },
+            "valor": {
+              "value": "@json(activity('nb_gold').output.result.exitValue).novo_watermark",
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_ctrl",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "84a307fb-71e6-aabe-4995-d8a1fa354454",
+              "endpoint": "iwmm2doxdrcu5cqa4qwcr7k4uy-lhloxyr6rbne7hkhokf57rriuu.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_wm_gold",
+        "dependsOn": [
+          {
+            "activity": "nb_gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
       }
     ],
     "parameters": {
-      "database": {
-        "type": "string",
-        "defaultValue": "202501"
+      "reprocessar_desde": {
+        "type": "string"
       }
     }
   }
