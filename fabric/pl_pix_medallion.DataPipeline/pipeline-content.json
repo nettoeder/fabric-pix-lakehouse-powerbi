@@ -24,9 +24,9 @@
           }
         },
         "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 0,
-          "retryIntervalInSeconds": 30,
+          "timeout": "0.00:30:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
           "secureInput": false,
           "secureOutput": false
         },
@@ -56,8 +56,8 @@
           }
         },
         "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 0,
+          "timeout": "0.00:30:00",
+          "retry": 1,
           "retryIntervalInSeconds": 30,
           "secureInput": false,
           "secureOutput": false
@@ -88,8 +88,8 @@
           }
         },
         "policy": {
-          "timeout": "0.12:00:00",
-          "retry": 0,
+          "timeout": "0.00:30:00",
+          "retry": 1,
           "retryIntervalInSeconds": 30,
           "secureInput": false,
           "secureOutput": false
@@ -100,22 +100,6 @@
             "activity": "sp_wm_silver",
             "dependencyConditions": [
               "Succeeded"
-            ]
-          }
-        ]
-      },
-      {
-        "type": "Fail",
-        "typeProperties": {
-          "message": "Erro Pipeline Pix",
-          "errorCode": "500"
-        },
-        "name": "Falha",
-        "dependsOn": [
-          {
-            "activity": "nb_gold",
-            "dependencyConditions": [
-              "Failed"
             ]
           }
         ]
@@ -148,7 +132,7 @@
           }
         },
         "policy": {
-          "timeout": "0.12:00:00",
+          "timeout": "0.00:10:00",
           "retry": 0,
           "retryIntervalInSeconds": 30,
           "secureInput": false,
@@ -171,7 +155,10 @@
               "type": "String"
             },
             "valor": {
-              "value": "@json(activity('nb_bronze').output.result.exitValue).novo_watermark",
+              "value": {
+                "value": "@json(activity('nb_bronze').output.result.exitValue).novo_watermark",
+                "type": "Expression"
+              },
               "type": "String"
             }
           }
@@ -189,7 +176,7 @@
           }
         },
         "policy": {
-          "timeout": "0.12:00:00",
+          "timeout": "0.00:10:00",
           "retry": 0,
           "retryIntervalInSeconds": 30,
           "secureInput": false,
@@ -219,7 +206,10 @@
               "type": "String"
             },
             "valor": {
-              "value": "@json(activity('nb_silver').output.result.exitValue).novo_watermark",
+              "value": {
+                "value": "@json(activity('nb_silver').output.result.exitValue).novo_watermark",
+                "type": "Expression"
+              },
               "type": "String"
             }
           }
@@ -237,7 +227,7 @@
           }
         },
         "policy": {
-          "timeout": "0.12:00:00",
+          "timeout": "0.00:10:00",
           "retry": 0,
           "retryIntervalInSeconds": 30,
           "secureInput": false,
@@ -267,7 +257,10 @@
               "type": "String"
             },
             "valor": {
-              "value": "@json(activity('nb_gold').output.result.exitValue).novo_watermark",
+              "value": {
+                "value": "@json(activity('nb_gold').output.result.exitValue).novo_watermark",
+                "type": "Expression"
+              },
               "type": "String"
             }
           }
@@ -285,7 +278,7 @@
           }
         },
         "policy": {
-          "timeout": "0.12:00:00",
+          "timeout": "0.00:10:00",
           "retry": 0,
           "retryIntervalInSeconds": 30,
           "secureInput": false,
@@ -295,6 +288,159 @@
         "dependsOn": [
           {
             "activity": "nb_gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[ctrl].[usp_registra_log]",
+          "storedProcedureParameters": {
+            "camada": {
+              "value": {
+                "value": "todas",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "detalhe": {
+              "value": {
+                "value": "@concat('bronze=', activity('nb_bronze').output.result.exitValue, ' silver=', activity('nb_silver').output.result.exitValue, ' gold=', activity('nb_gold').output.result.exitValue)",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "pipeline": {
+              "value": {
+                "value": "@pipeline().PipelineName",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "status": {
+              "value": "SUCESSO",
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_ctrl",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "84a307fb-71e6-aabe-4995-d8a1fa354454",
+              "endpoint": "iwmm2doxdrcu5cqa4qwcr7k4uy-lhloxyr6rbne7hkhokf57rriuu.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_log_sucesso",
+        "dependsOn": [
+          {
+            "activity": "sp_wm_gold",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "SqlServerStoredProcedure",
+        "typeProperties": {
+          "storedProcedureName": "[ctrl].[usp_registra_log]",
+          "storedProcedureParameters": {
+            "camada": {
+              "value": {
+                "value": "todas",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "detalhe": {
+              "value": {
+                "value": "Ver o Monitor hub pelo run_id",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "pipeline": {
+              "value": {
+                "value": "@pipeline().PipelineName",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "status": {
+              "value": "FALHA",
+              "type": "String"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_ctrl",
+          "properties": {
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "artifactId": "84a307fb-71e6-aabe-4995-d8a1fa354454",
+              "endpoint": "iwmm2doxdrcu5cqa4qwcr7k4uy-lhloxyr6rbne7hkhokf57rriuu.datawarehouse.fabric.microsoft.com",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            },
+            "annotations": []
+          }
+        },
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "name": "sp_log_falha",
+        "dependsOn": [
+          {
+            "activity": "sp_wm_gold",
+            "dependencyConditions": [
+              "Failed",
+              "Skipped"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Fail",
+        "typeProperties": {
+          "message": "Erro no Pipeline Pix",
+          "errorCode": "500"
+        },
+        "name": "Falha",
+        "dependsOn": [
+          {
+            "activity": "sp_log_falha",
             "dependencyConditions": [
               "Succeeded"
             ]
