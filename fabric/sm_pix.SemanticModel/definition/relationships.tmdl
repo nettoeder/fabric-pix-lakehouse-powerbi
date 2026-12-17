@@ -1,0 +1,4 @@
+relationship 44d329fa-10ca-09c0-56ce-ca4f2771d9f2
+	fromColumn: fato_pix_mensal.municipio_ibge
+	toColumn: dim_municipio.municipio_ibge
+

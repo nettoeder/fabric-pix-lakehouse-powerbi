@@ -1,0 +1,154 @@
+table fato_pix_mensal
+	lineageTag: 0fe2429f-d6fd-4da2-b64f-078eabace6b7
+	sourceLineageTag: [dbo].[fato_pix_mensal]
+
+	column mes_ref
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2cc22029-7fc5-4034-821b-1b1b3607dc69
+		sourceLineageTag: mes_ref
+		summarizeBy: none
+		sourceColumn: mes_ref
+
+		annotation SummarizationSetBy = Automatic
+
+	column municipio_ibge
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c658594-75dd-4604-a19e-e1b7f5a35067
+		sourceLineageTag: municipio_ibge
+		summarizeBy: none
+		sourceColumn: municipio_ibge
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_pessoas_pagadoras_pf
+		dataType: int64
+		formatString: 0
+		lineageTag: e75286c8-9d57-491d-a74a-59d92924bb7b
+		sourceLineageTag: qt_pessoas_pagadoras_pf
+		summarizeBy: sum
+		sourceColumn: qt_pessoas_pagadoras_pf
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_pessoas_pagadoras_pj
+		dataType: int64
+		formatString: 0
+		lineageTag: 42406794-6e8f-42b6-aa4d-59db50cbed4a
+		sourceLineageTag: qt_pessoas_pagadoras_pj
+		summarizeBy: sum
+		sourceColumn: qt_pessoas_pagadoras_pj
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_pessoas_recebedoras_pf
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e5d4f35-0e9f-448c-a32f-f2c5b020b969
+		sourceLineageTag: qt_pessoas_recebedoras_pf
+		summarizeBy: sum
+		sourceColumn: qt_pessoas_recebedoras_pf
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_pessoas_recebedoras_pj
+		dataType: int64
+		formatString: 0
+		lineageTag: 20afa035-60e3-4a18-9cb7-caf790314df9
+		sourceLineageTag: qt_pessoas_recebedoras_pj
+		summarizeBy: sum
+		sourceColumn: qt_pessoas_recebedoras_pj
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_transacoes_pagador_pf
+		dataType: int64
+		formatString: 0
+		lineageTag: d8af0d1c-991e-457c-ad4b-cfd23c820d30
+		sourceLineageTag: qt_transacoes_pagador_pf
+		summarizeBy: sum
+		sourceColumn: qt_transacoes_pagador_pf
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_transacoes_pagador_pj
+		dataType: int64
+		formatString: 0
+		lineageTag: a2d158e1-6dd4-47c5-a3b3-ec2470df2b15
+		sourceLineageTag: qt_transacoes_pagador_pj
+		summarizeBy: sum
+		sourceColumn: qt_transacoes_pagador_pj
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_transacoes_recebedor_pf
+		dataType: int64
+		formatString: 0
+		lineageTag: 5af50f5b-0939-4cba-ae9c-a7e43b88efcc
+		sourceLineageTag: qt_transacoes_recebedor_pf
+		summarizeBy: sum
+		sourceColumn: qt_transacoes_recebedor_pf
+
+		annotation SummarizationSetBy = Automatic
+
+	column qt_transacoes_recebedor_pj
+		dataType: int64
+		formatString: 0
+		lineageTag: f7e36d52-47ce-4664-8f7d-2fb999a1b811
+		sourceLineageTag: qt_transacoes_recebedor_pj
+		summarizeBy: sum
+		sourceColumn: qt_transacoes_recebedor_pj
+
+		annotation SummarizationSetBy = Automatic
+
+	column vl_pagador_pf
+		dataType: double
+		lineageTag: c4932b72-db67-4b7a-836a-1bc89ba4e88a
+		sourceLineageTag: vl_pagador_pf
+		summarizeBy: sum
+		sourceColumn: vl_pagador_pf
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vl_pagador_pj
+		dataType: double
+		lineageTag: 0bbc768c-7197-41a6-92a8-046fd2381e92
+		sourceLineageTag: vl_pagador_pj
+		summarizeBy: sum
+		sourceColumn: vl_pagador_pj
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vl_recebedor_pf
+		dataType: double
+		lineageTag: d3522eef-2766-472d-9cdc-baf1c9b63803
+		sourceLineageTag: vl_recebedor_pf
+		summarizeBy: sum
+		sourceColumn: vl_recebedor_pf
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vl_recebedor_pj
+		dataType: double
+		lineageTag: 486bc21e-b2e2-46c9-a28d-a70bdfdb26ff
+		sourceLineageTag: vl_recebedor_pj
+		summarizeBy: sum
+		sourceColumn: vl_recebedor_pj
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition fato_pix_mensal = entity
+		mode: directLake
+		source
+			entityName: fato_pix_mensal
+			expressionSource: 'DirectLake - lh_gold'
+

@@ -1,0 +1,57 @@
+table _medidas
+	lineageTag: 82f36baf-5062-4ae3-b541-01bc48ed4b03
+	sourceLineageTag: [dbo].[_medidas]
+
+	measure 'Valor Pago' = SUM(fato_pix_mensal[vl_pagador_pf]) + SUM(fato_pix_mensal[vl_pagador_pj])
+		lineageTag: 8e8e5810-30f2-4702-9e96-3c63ac63585c
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Recebido' = SUM(fato_pix_mensal[vl_recebedor_pf]) + SUM(fato_pix_mensal[vl_recebedor_pj])
+		lineageTag: 1b617191-754d-4aa1-bcf3-26f209eec90f
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Saldo Líquido' = [Valor Recebido] - [Valor Pago]
+		lineageTag: c4b3fc2b-2fb6-4650-8efb-f9aa9793bea0
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd Transações Pagas' = SUM(fato_pix_mensal[qt_transacoes_pagador_pf]) + SUM(fato_pix_mensal[qt_transacoes_pagador_pj])
+		formatString: 0
+		lineageTag: 321a6770-b1b4-449f-b1d1-1e1fd3c8be08
+
+		changedProperty = Name
+
+	measure 'Ticket Médio Pago' = DIVIDE([Valor Pago], [Qtd Transações Pagas])
+		lineageTag: e73e52fc-35c4-4859-984c-ddb0426ef4bb
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 5e649ead-5975-4611-9018-0ad9435b77f4
+		sourceLineageTag: id
+		summarizeBy: sum
+		sourceColumn: id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _medidas = entity
+		mode: directLake
+		source
+			entityName: _medidas
+			expressionSource: 'DirectLake - lh_gold'
+
