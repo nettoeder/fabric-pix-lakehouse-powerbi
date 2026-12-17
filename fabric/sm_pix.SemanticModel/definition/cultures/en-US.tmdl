@@ -1,0 +1,1692 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "4.2.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_municipio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_municipio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "dim municipio": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "dim_municipio": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_municipio.municipio_ibge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_municipio",
+			          "ConceptualProperty": "municipio_ibge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "municipio ibge": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "municipio_ibge": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_municipio.municipio": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_municipio",
+			          "ConceptualProperty": "municipio"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "municipio": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "dim_municipio.estado": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_municipio",
+			          "ConceptualProperty": "estado"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "estado": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "dim_municipio.estado_ibge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_municipio",
+			          "ConceptualProperty": "estado_ibge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "estado ibge": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "estado_ibge": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "dim_municipio.regiao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_municipio",
+			          "ConceptualProperty": "regiao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "regiao": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "dim_municipio.sigla_regiao": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_municipio",
+			          "ConceptualProperty": "sigla_regiao"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "sigla regiao": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "sigla_regiao": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Visible",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "fato pix mensal": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "fato_pix_mensal": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.mes_ref": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "mes_ref"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Visible",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "mes ref": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "me ref": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "mes_ref": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        },
+			        {
+			          "date": {
+			            "State": "Generated",
+			            "Weight": 0.7
+			          }
+			        },
+			        {
+			          "me arbitrator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "me adjudicator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "me mediator": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "me arbiter": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.5
+			          }
+			        },
+			        {
+			          "me referee": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "me umpire": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        },
+			        {
+			          "me judge": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.485
+			          }
+			        }
+			      ],
+			      "SemanticType": "Time"
+			    },
+			    "fato_pix_mensal.municipio_ibge": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "municipio_ibge"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Visible",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "municipio ibge": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "municipio_ibge": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_pessoas_pagadoras_pf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_pessoas_pagadoras_pf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt pessoas pagadoras pf": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt pessoa pagadora pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_pessoas_pagadoras_pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_pessoas_pagadoras_pj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_pessoas_pagadoras_pj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt pessoas pagadoras pj": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt pessoa pagadora pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_pessoas_pagadoras_pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_pessoas_recebedoras_pf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_pessoas_recebedoras_pf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt pessoas recebedoras pf": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt pessoa recebedora pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_pessoas_recebedoras_pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_pessoas_recebedoras_pj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_pessoas_recebedoras_pj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt pessoas recebedoras pj": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt pessoa recebedora pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_pessoas_recebedoras_pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_transacoes_pagador_pf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_transacoes_pagador_pf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt transacoes pagador pf": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt transacoe pagador pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_transacoes_pagador_pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_transacoes_pagador_pj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_transacoes_pagador_pj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt transacoes pagador pj": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt transacoe pagador pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_transacoes_pagador_pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_transacoes_recebedor_pf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_transacoes_recebedor_pf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt transacoes recebedor pf": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt transacoe recebedor pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_transacoes_recebedor_pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.qt_transacoes_recebedor_pj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "qt_transacoes_recebedor_pj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "qt transacoes recebedor pj": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "qt transacoe recebedor pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.78
+			          }
+			        },
+			        {
+			          "qt_transacoes_recebedor_pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.vl_pagador_pf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "vl_pagador_pf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "vl pagador pf": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "vl_pagador_pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.vl_pagador_pj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "vl_pagador_pj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "vl pagador pj": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "vl_pagador_pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.vl_recebedor_pf": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "vl_recebedor_pf"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "vl recebedor pf": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "vl_recebedor_pf": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal.vl_recebedor_pj": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fato_pix_mensal",
+			          "ConceptualProperty": "vl_recebedor_pj"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden",
+			        "State": "Authored"
+			      },
+			      "Terms": [
+			        {
+			          "vl recebedor pj": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "vl_recebedor_pj": {
+			            "Type": "Noun",
+			            "State": "Generated",
+			            "Weight": 0.99
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "_medida": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.id": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "id"
+			        }
+			      },
+			      "State": "Generated",
+			      "Visibility": {
+			        "Value": "Hidden"
+			      },
+			      "Terms": [
+			        {
+			          "id": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "identification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "identity": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.736
+			          }
+			        },
+			        {
+			          "credential": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.714
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.valor_pago": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Valor Pago"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valor pago": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "pago": {
+			            "State": "Generated",
+			            "Weight": 0.97
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.valor_recebido": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Valor Recebido"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "valor recebido": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.saldo_líquido": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Saldo Líquido"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "saldo líquido": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.qtd_transações_pagas": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Qtd Transações Pagas"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "qtd transações pagas": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    },
+			    "entity__medida.ticket_médio_pago": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_medidas",
+			          "ConceptualProperty": "Ticket Médio Pago"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ticket médio pago": {
+			            "State": "Generated"
+			          }
+			        }
+			      ]
+			    }
+			  },
+			  "Relationships": {
+			    "dim_municipio_has_municipio_ibge": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_municipio"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio"
+			          }
+			        },
+			        "dim_municipio.municipio_ibge": {
+			          "Target": {
+			            "Entity": "dim_municipio.municipio_ibge"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_municipio"
+			            },
+			            "Object": {
+			              "Role": "dim_municipio.municipio_ibge"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "dim_municipio_has_municipio": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_municipio"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio"
+			          }
+			        },
+			        "dim_municipio.municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio.municipio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_municipio"
+			            },
+			            "Object": {
+			              "Role": "dim_municipio.municipio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "dim_municipio_has_estado": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_municipio"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio"
+			          }
+			        },
+			        "dim_municipio.estado": {
+			          "Target": {
+			            "Entity": "dim_municipio.estado"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_municipio"
+			            },
+			            "Object": {
+			              "Role": "dim_municipio.estado"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "dim_municipio_has_estado_ibge": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_municipio"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio"
+			          }
+			        },
+			        "dim_municipio.estado_ibge": {
+			          "Target": {
+			            "Entity": "dim_municipio.estado_ibge"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_municipio"
+			            },
+			            "Object": {
+			              "Role": "dim_municipio.estado_ibge"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "dim_municipio_has_regiao": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_municipio"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio"
+			          }
+			        },
+			        "dim_municipio.regiao": {
+			          "Target": {
+			            "Entity": "dim_municipio.regiao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_municipio"
+			            },
+			            "Object": {
+			              "Role": "dim_municipio.regiao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "dim_municipio_has_sigla_regiao": {
+			      "Binding": {
+			        "ConceptualEntity": "dim_municipio"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "dim_municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio"
+			          }
+			        },
+			        "dim_municipio.sigla_regiao": {
+			          "Target": {
+			            "Entity": "dim_municipio.sigla_regiao"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_municipio"
+			            },
+			            "Object": {
+			              "Role": "dim_municipio.sigla_regiao"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_mes_ref": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.mes_ref": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.mes_ref"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.mes_ref"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_pessoas_pagadoras_pf": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_pessoas_pagadoras_pf": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_pessoas_pagadoras_pf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_pessoas_pagadoras_pf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_pessoas_pagadoras_pj": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_pessoas_pagadoras_pj": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_pessoas_pagadoras_pj"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_pessoas_pagadoras_pj"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_pessoas_recebedoras_pf": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_pessoas_recebedoras_pf": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_pessoas_recebedoras_pf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_pessoas_recebedoras_pf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_pessoas_recebedoras_pj": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_pessoas_recebedoras_pj": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_pessoas_recebedoras_pj"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_pessoas_recebedoras_pj"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_transacoes_pagador_pf": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_transacoes_pagador_pf": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_transacoes_pagador_pf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_transacoes_pagador_pf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_transacoes_pagador_pj": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_transacoes_pagador_pj": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_transacoes_pagador_pj"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_transacoes_pagador_pj"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_transacoes_recebedor_pf": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_transacoes_recebedor_pf": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_transacoes_recebedor_pf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_transacoes_recebedor_pf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_qt_transacoes_recebedor_pj": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.qt_transacoes_recebedor_pj": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.qt_transacoes_recebedor_pj"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.qt_transacoes_recebedor_pj"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_vl_pagador_pf": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.vl_pagador_pf": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.vl_pagador_pf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.vl_pagador_pf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_vl_pagador_pj": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.vl_pagador_pj": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.vl_pagador_pj"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.vl_pagador_pj"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_vl_recebedor_pf": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.vl_recebedor_pf": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.vl_recebedor_pf"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.vl_recebedor_pf"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_vl_recebedor_pj": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "fato_pix_mensal.vl_recebedor_pj": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal.vl_recebedor_pj"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal.vl_recebedor_pj"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_entity__medida_valor_pago": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "entity__medida.valor_pago": {
+			          "Target": {
+			            "Entity": "entity__medida.valor_pago"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.valor_pago"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_entity__medida_valor_recebido": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "entity__medida.valor_recebido": {
+			          "Target": {
+			            "Entity": "entity__medida.valor_recebido"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.valor_recebido"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_entity__medida_saldo_líquido": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "entity__medida.saldo_líquido": {
+			          "Target": {
+			            "Entity": "entity__medida.saldo_líquido"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.saldo_líquido"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_entity__medida_qtd_transações_pagas": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "entity__medida.qtd_transações_pagas": {
+			          "Target": {
+			            "Entity": "entity__medida.qtd_transações_pagas"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.qtd_transações_pagas"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_entity__medida_ticket_médio_pago": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "entity__medida.ticket_médio_pago": {
+			          "Target": {
+			            "Entity": "entity__medida.ticket_médio_pago"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "entity__medida.ticket_médio_pago"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    },
+			    "fato_pix_mensal_has_dim_municipio": {
+			      "Binding": {
+			        "ConceptualEntity": "fato_pix_mensal"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "fato_pix_mensal": {
+			          "Target": {
+			            "Entity": "fato_pix_mensal"
+			          }
+			        },
+			        "dim_municipio": {
+			          "Target": {
+			            "Entity": "dim_municipio"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "fato_pix_mensal"
+			            },
+			            "Object": {
+			              "Role": "dim_municipio"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "dim_municipio"
+			            },
+			            "Object": {
+			              "Role": "fato_pix_mensal"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99
+			        }
+			      ]
+			    }
+			  },
+			  "Agents": {
+			    "Internal": {
+			      "Version": "1.1.0"
+			    }
+			  },
+			  "CustomInstructions": "Os valores estão em reais (R$). Os dados são mensais, por município, desde jan/2025, vindos dos dados abertos do Pix do Banco Central.\n\"Valor Pago\" é o que pessoas físicas e jurídicas do município enviaram via Pix; \"Valor Recebido\" é o que receberam.\n\"Saldo Líquido\" = recebido menos pago. Positivo significa que o município recebe mais do que envia.\nTicket médio é sempre soma de valores dividida por soma de transações, nunca média de médias.\nO município com código -1 é \"Não informado\": não citar como município real e excluir de rankings.\nUse mes_ref para períodos. \"Último mês\" é o maior mes_ref disponível.\nResponda em português."
+			}
+		contentType: json
+
